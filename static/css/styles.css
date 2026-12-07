@@ -1,0 +1,418 @@
+/* 🎨 تنظیمات کلی */
+body {
+    font-family: "Times New Roman", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f8f8;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* 📌 هدر */
+header {
+    background-color: #d4e5f6;
+    color: #15558c;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 🔗 نوار ناوبری */
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: #15558c;
+    padding: 0.8rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+nav a {
+    color: white;
+    margin: 0 1.5rem;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
+
+nav a:hover {
+    color: #cfa942;
+    transform: scale(1.1);
+}
+
+
+/* 📌 استایل دکمه Logout */
+.logout-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: "Times New Roman", serif;
+    text-decoration: none; /* حذف خط زیر */
+    transition: all 0.3s ease-in-out;
+}
+
+/* 📌 تغییر رنگ هنگام هاور */
+.logout-btn:hover {
+    color: white;
+    background: #cfa942;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+
+
+/* 🏠 پس‌زمینه صفحه Home */
+.home-page {
+    background: url("../images/110823_Features_KS_713-scaled.webp") center/cover no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: flex-start;  /* محتوا را به سمت بالای صفحه می‌برد */
+    justify-content: flex-start;  /* محتوا را به سمت چپ صفحه می‌برد */
+    text-align: left;
+    position: relative;
+    color: white;
+    padding: 80px; /* فاصله از کناره‌ها */
+}
+
+/* 🌑 افکت تیره روی تصویر */
+.home-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+/* ✍ محتوای صفحه Home */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin-top: -50px; /* بالا بردن متن */
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 10px; /* افزایش فاصله پایین عنوان */
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    color: white;
+    line-height: 1.6;
+    margin-top: 10px; /* افزایش یا کاهش فاصله بالا */
+}
+
+
+/* 🏠 پس‌زمینه صفحه Register */
+.register-page {
+    background: url("../images/man-2562325_1920.jpg") center/cover no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+/* 📌 استایل کلی باکس فرم با پس‌زمینه شفاف */
+.register-box {
+    background: rgba(255, 255, 255, 0.6); /* تغییر مقدار شفافیت */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2); /* کمی سایه برای تفکیک فرم */
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;  /* قرار دادن فرم در موقعیت دلخواه */
+    top: 50%; /* فرم در مرکز عمودی */
+    left: 10%; /* فرم را به سمت چپ صفحه می‌برد */
+    transform: translateY(-50%); /* اصلاح جایگاه فرم */
+}
+
+/* 🌟 کاهش فاصله عنوان از فرم */
+.register-box h2 {
+    margin-bottom: -10px; /* کاهش فاصله پایین عنوان */
+    padding-bottom: -30px ; /* حذف padding اضافی (اگر وجود داشته باشه) */
+    color:#15558c;
+}
+
+.register-container {
+    text-align: left; /* چپ‌چین کردن کل محتوای فرم */
+}
+
+/* 🌟 حذف فاصله بین لیبل و فیلد پایینش */
+.form-group label {
+    font-weight: bold;
+    text-align: left;
+    color:#15558c ;
+}
+
+/* 🌟 تنظیم تمام‌عرض و ارتفاع یکنواخت برای فیلدها */
+.register-form input,
+.register-form select,
+.register-form textarea {
+    margin-top: 0px;
+    margin-bottom: -15px;
+    width: 100%;
+    height: 30px;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    background: white;
+    box-sizing: border-box;
+    transition: all 0.3s ease-in-out;  /* اضافه کردن ترنزیشن نرم */
+    outline: none;
+}
+
+.register-form input:focus,
+.register-form select:focus,
+.register-form textarea:focus {
+    border-color: #cfa942;  /* تغییر رنگ حاشیه هنگام فوکوس */
+    box-shadow: 0px 0px 8px rgba(207, 169, 66, 0.6);  /* اضافه کردن افکت سایه */
+    background: white;
+}
+
+
+/* 🎨 استایل دکمه ثبت‌نام */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #15558c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+    font-family: "Times New Roman", serif;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+    box-shadow: 0px 4px 10px rgba(0, 123, 255, 0.4);
+}
+
+.login-link {
+    color:#15558c;
+    font-weight: bold;
+}
+
+.login-link a {
+    color:#0D47A1 ;
+    font-weight: bold;
+    text-decoration: none; /* حذف خط زیر لینک */
+}
+
+.login-link a:hover {
+    color: #cfa942; /* سرمه‌ای روشن‌تر هنگام هاور */
+    text-decoration: underline; /* نمایش خط زیر لینک هنگام هاور */
+}
+
+/* 🏠 پس‌زمینه صفحه Login */
+.login-page {
+    background: url("../images/imageedit_4_3434241302.jpg") center/cover no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* 🌑 افکت شفافیت برای بهتر دیده شدن فرم */
+.login-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1); /* پس‌زمینه را کمی تیره می‌کنیم */
+    z-index: 1;
+}
+
+/* 📌 استایل عنوان لاگین */
+.login-title {
+    text-align: center;  /* وسط چین شدن */
+    color: #15558c;  /* سرمه‌ای */
+    font-size: 1.8rem;  /* افزایش اندازه */
+    font-weight: bold;  /* ضخیم‌تر شدن متن */
+    margin-bottom: 20px; /* فاصله از فیلد Student ID */
+}
+
+/* 📌 باکس لاگین */
+.login-box {
+    background: rgba(255, 255, 255, 0.85); /* شفافیت کمتر برای دید بهتر */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    width: 450px;
+    text-align: left;
+    position: absolute;
+    top: 10%; /* کمی پایین‌تر بیاد */
+    right: 10%; /* فاصله از راست بیشتر بشه */
+    z-index: 2;
+}
+
+/* 📌 فیلدهای ورودی */
+.login-form input {
+    padding: 20px;
+    width: 100%;
+    width: 400px;
+    border: 2px solid #15558c;
+    border-radius: 5px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease-in-out;
+    background: #f8f9fa;
+}
+
+/* 📌 افکت هنگام کلیک روی فیلدهای ورودی */
+.login-form input:focus {
+    border-color: #cfa942;
+    box-shadow: 0px 0px 8px rgba(207, 169, 66, 0.6);
+    background: white;
+}
+
+/* 📌 لیبل‌ها کنار فیلدهای ورودی */
+.login-form label {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #15558c;
+    display: inline-block;
+    width: 120px;
+    text-align: left;
+}
+
+/* 📌 دکمه لاگین */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #15558c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+    font-family: "Times New Roman", serif;
+}
+
+/* 📌 افکت هاور روی دکمه */
+.login-btn:hover {
+    background-color: #0056b3;
+    box-shadow: 0px 4px 10px rgba(0, 123, 255, 0.4);
+}
+
+/* 📌 لینک‌های فراموشی رمز و ثبت‌نام */
+.login-links {
+    color: #15558c;
+    font-weight: bold;
+    text-align: center;  /* وسط‌چین کردن کل متن داخل این بخش */
+    margin-top: 15px;  /* فاصله از فرم */
+}
+
+/* 📌 لینک‌های داخل باکس */
+.login-links a {
+    color: #0D47A1;
+    font-weight: bold;
+    text-decoration: none; /* حذف خط زیر لینک */
+    display: inline-block; /* برای بهتر شدن چینش */
+    margin: 5px 0; /* فاصله بین لینک‌ها */
+}
+
+/* 📌 هاور روی لینک‌ها */
+.login-links a:hover {
+    color: #cfa942;
+    text-decoration: underline;
+}
+
+
+/* 📌 وسط‌چین کردن جدول */
+.schedule-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+    max-width: 80%; /* عرض محدودتر جدول */
+}
+
+/* 📌 استایل کلی جدول */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 📌 استایل سرستون‌ها */
+.schedule-table thead {
+    background: #15558c;
+    color: white;
+    font-weight: bold;
+}
+
+/* 📌 استایل ردیف‌های جدول */
+.schedule-table th, .schedule-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+/* 📌 تغییر رنگ ردیف‌های زوج */
+.schedule-table tbody tr:nth-child(even) {
+    background: #f8f8f8;
+}
+
+/* 📌 افکت هنگام هاور روی هر ردیف */
+.schedule-table tbody tr:hover {
+    background: rgba(207, 169, 66, 0.2);
+    transition: 0.3s;
+}
+
+/* 📌 استایل عنوان بالای جدول */
+.schedule-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #15558c;
+    margin-top: 50px; /* افزایش فاصله از هدر */
+    margin-bottom: 15px; /* فاصله از جدول */
+}
+
+/* 📌 استایل کل جدول و بخش محتوا */
+.schedule-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px; /* فاصله بیشتر از عنوان و هدر */
+}
+
+/* 📌 فوتر */
+footer {
+    background-color: #d4e5f6;
+    color: #15558c;
+    text-align: center;
+    padding: 1.5rem;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: auto;
+}

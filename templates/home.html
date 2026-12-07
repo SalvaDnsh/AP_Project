@@ -1,5 +1,14 @@
 {% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
 {% block content %}
-<h1>Course Selection System</h1>
-<p><a href="{% url 'course_list' %}">Browse the course catalog</a></p>
+{% load static %}
+    <section class="home-page">
+        <div class="hero-content">
+            <h1>Explore Your Courses</h1>
+            <p>Choose your courses and plan your schedule easily!</p>
+        </div>
+    </section>
+
 {% endblock %}

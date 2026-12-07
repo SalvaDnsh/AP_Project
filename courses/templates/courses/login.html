@@ -3,18 +3,30 @@
 {% block title %}Login{% endblock %}
 
 {% block content %}
-<h2>Login</h2>
 
-{% if error %}
-<p style="color: red;">{{ error }}</p>
-{% endif %}
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Login</button>
-</form>
+<div class="login-page">  <!-- پس‌زمینه کل صفحه لاگین -->
+    <div class="login-box">  <!-- فرم لاگین درون یک باکس -->
+        <h2 class="login-title">Login</h2>  <!-- وسط‌چین و استایل شده -->
 
-<p><a href="{% url 'password_reset' %}">Forgot Password?</a></p>
-<p>If you don't have an account, <a href="{% url 'register' %}">register here</a>.</p> <!-- Added register link -->
+        {% if error %}
+            <p class="error-msg">{{ error }}</p>  <!-- نمایش پیام خطاها -->
+        {% endif %}
+
+        <form method="post" class="login-form">  <!-- اضافه کردن کلاس برای استایل -->
+            {% csrf_token %}
+            <div class="form-group">
+                {{ form.as_p }}  <!-- نمایش خودکار فیلدهای فرم جنگو -->
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>  <!-- دکمه لاگین -->
+        </form>
+
+        <div class="login-links">
+            <p>If you don't have an account, <a href="{% url 'register' %}">register here</a>.</p>
+            <p>Don't remember the password? <a href="{% url 'password_reset' %}">reset here</a></p>
+        </div>
+    </div>
+</div>
+
 {% endblock %}

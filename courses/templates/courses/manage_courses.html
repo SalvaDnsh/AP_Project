@@ -3,31 +3,207 @@
 {% block title %}Manage Courses{% endblock %}
 
 {% block content %}
-<h2>Manage Courses</h2>
+<h2 class="page-title">Manage Courses</h2>
 
-<table border="1">
-    <tr>
-        <th>Course Code</th>
-        <th>Course Name</th>
-        <th>Credit Hours</th>
-        <th>Instructor</th>
-        <th>Capacity</th>
-        <th>Actions</th>
-    </tr>
-    {% for course in courses %}
-    <tr>
-        <td>{{ course.code }}</td>
-        <td>{{ course.name }}</td>
-        <td>{{ course.credit_hours }}</td>
-        <td>{{ course.instructor_name }}</td>
-        <td>{{ course.filled_capacity }}/{{ course.total_capacity }}</td>
-        <td>
-            <a href="{% url 'edit_course' course.id %}">Edit</a> |
-            <a href="{% url 'delete_course' course.id %}" onclick="return confirm('Are you sure?');">Delete</a>
-        </td>
-    </tr>
-    {% endfor %}
+<!-- Search Box -->
+<div class="search-container">
+    <form method="get" class="search-form">
+        <input type="text" name="search" class="search-input" placeholder="Search by Course Name, Code, or Department" value="{{ request.GET.search }}">
+        <button type="submit" class="search-btn">Search</button>
+    </form>
+</div>
+
+<!-- Courses Table -->
+<table class="courses-table">
+    <thead>
+        <tr>
+            <th>Course Code</th>
+            <th>Course Name</th>
+            <th>Credit Hours</th>
+            <th>Day</th>
+            <th>Class Time</th>
+            <th>Exam Time</th>
+            <th>Instructor</th>
+            <th>Department</th>
+            <th>Capacity</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.code }}</td>
+            <td>{{ course.name }}</td>
+            <td>{{ course.credit_hours }}</td>
+            <td>{{ course.day }}</td>
+            <td>{{ course.class_time }}</td>
+            <td>{{ course.exam_time }}</td>
+            <td>{{ course.instructor_name }}</td>
+            <td>{{ course.department.name }}</td>
+            <td>{{ course.filled_capacity }}/{{ course.total_capacity }}</td>
+            <td class="actions">
+                <a href="{% url 'edit_course' course.id %}" class="edit-btn">Edit</a>
+                <a href="{% url 'delete_course' course.id %}" class="delete-btn" onclick="return confirm('Are you sure?');">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
 </table>
 
-<a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+<!-- Back to Dashboard -->
+<div class="back-container">
+    <a href="{% url 'admin_dashboard' %}" class="back-btn">Back to Dashboard</a>
+</div>
+
+<!-- 📌 استایل -->
+<style>
+    /* 📌 عنوان صفحه */
+    .page-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #15558c;
+        margin-bottom: 20px;
+        font-family: "Times New Roman", serif;
+    }
+
+    /* 📌 جعبه جستجو */
+    .search-container {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .search-form {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .search-input {
+        width: 300px;
+        padding: 10px;
+        border: 2px solid #15558c;
+        border-radius: 5px;
+        font-size: 1rem;
+        font-family: "Times New Roman", serif;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .search-input:focus {
+        border-color: #cfa942;
+        box-shadow: 0px 0px 8px rgba(207, 169, 66, 0.6);
+        background: white;
+        outline: none;
+    }
+
+
+
+    .search-btn {
+        padding: 10px 15px;
+        background: #15558c;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s ease-in-out;
+        font-family: "Times New Roman", serif;
+    }
+
+    .search-btn:hover {
+        background: #0e3e6e;
+        box-shadow: 0px 4px 10px rgba(14, 62, 110, 0.6);
+    }
+
+    /* 📌 جدول دوره‌ها */
+    .courses-table {
+        width: 90%;
+        margin: 0 auto;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .courses-table th, .courses-table td {
+        padding: 12px;
+        text-align: center;
+        border: 1px solid #ddd;
+    }
+
+    .courses-table thead {
+        background: #15558c;
+        color: white;
+        font-weight: bold;
+    }
+
+    .courses-table tbody tr:nth-child(even) {
+        background: #f8f8f8;
+    }
+
+    .courses-table tbody tr:hover {
+        background: rgba(207, 169, 66, 0.2);
+        transition: 0.3s;
+    }
+
+    /* 📌 استایل دکمه‌های اکشن */
+    .actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .edit-btn, .delete-btn {
+        padding: 8px 12px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+        text-decoration: none;
+    }
+
+    .edit-btn {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .delete-btn {
+        background: red;
+        color: white;
+    }
+
+    .edit-btn:hover, .delete-btn:hover {
+        transform: scale(1.05);
+    }
+
+    /* 📌 لینک بازگشت به داشبورد */
+    .back-container {
+        text-align: center;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        padding: 12px 20px;
+        background: rgba(255, 255, 255, 0.8);
+        color: #15558c;
+        font-size: 1rem;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 6px;
+        border: 2px solid #15558c;
+        transition: all 0.3s ease-in-out;
+        font-family: "Times New Roman", serif;
+    }
+
+    .back-btn:hover {
+        background: #cfa942;
+        color: white;
+        border: none;
+    }
+</style>
+
 {% endblock %}

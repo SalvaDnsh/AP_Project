@@ -20,6 +20,10 @@ An Advanced Programming group project that combines a SQLite-backed Django appli
 
 These screenshots were captured in Chromium while running the Django app with fictional course and account data.
 
+### Home page
+
+![Original home page with a campus photo and the course-selection introduction](assets/screenshots/home.png)
+
 ### Course catalog
 
 ![Course catalog showing five courses and nine selected credits](assets/screenshots/course-catalog.png)
@@ -30,7 +34,7 @@ These screenshots were captured in Chromium while running the Django app with fi
 
 ### Staff dashboard
 
-![Staff dashboard showing course capacity and management actions](assets/screenshots/staff-dashboard.png)
+![Staff dashboard with links to add and manage courses and users](assets/screenshots/staff-dashboard.png)
 
 ### Sign-in
 
@@ -61,8 +65,9 @@ Open [the local home page](http://127.0.0.1:8000/). Use the superuser to add a d
 | [`courses/`](courses) | Course and user models, migrations, forms, and views |
 | [`courses/templates/courses/`](courses/templates/courses) | Student and staff pages |
 | [`templates/`](templates) | Shared page layout and home page |
+| [`static/`](static) | Original stylesheet and images from the course submission |
 | [`assets/screenshots/`](assets/screenshots) | Browser captures of the running application |
 
 ## Academic context
 
-The original backend was uploaded to this repository. An earlier frontend snapshot was uploaded to [education](https://github.com/SalvaDnsh/education). The consolidated history preserves both sets of commits. The app URL configuration was recovered from an earlier commit. The shared layout, home page, and missing form templates were rebuilt to connect the recovered code.
+The original backend was uploaded to this repository. An earlier frontend snapshot was uploaded to [education](https://github.com/SalvaDnsh/education). The consolidated history preserves both sets of commits. The app URL configuration was recovered from an earlier commit. The course submission archive supplied the original shared layout, home page, styled templates, stylesheet, and images.

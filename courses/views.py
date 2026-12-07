@@ -41,7 +41,6 @@ def course_list(request):
         courses = courses.filter(department_id=department_id)
 
     selected_courses = Course.objects.filter(selectedcourse__user=user) if user else Course.objects.none()
-    unselected_courses = courses.exclude(id__in=selected_courses.values_list('id', flat=True))
 
     # Format filled/total capacity
     for course in courses:
@@ -59,9 +58,8 @@ def course_list(request):
     return render(request, 'courses/course_list.html', {
         'departments': departments,
         'grouped_courses': grouped_courses,
-        'courses': courses,
+        'selected_courses': selected_courses,
         'selected_course_ids': set(selected_courses.values_list('id', flat=True)),
-        'unselected_courses': unselected_courses,
         'department_id': str(department_id),
     })
 def filter_courses(request):

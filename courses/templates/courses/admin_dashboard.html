@@ -1,41 +1,62 @@
+
+
+
 {% extends 'base.html' %}
 
 {% block title %}Admin Dashboard{% endblock %}
 
 {% block content %}
-<h2>Admin Dashboard</h2>
+<h2 class="dashboard-title">Admin Dashboard</h2>
 
-<!-- Navigation for Admin Actions -->
-<nav>
-    <a href="{% url 'add_course' %}">Add Course</a>
-    <a href="{% url 'manage_courses' %}">Manage Courses</a>
-    <a href="{% url 'manage_users' %}">Manage Users</a>
-</nav>
+<!-- 📌 بخش لینک‌های داشبورد -->
+<div class="dashboard-grid">
+    <a href="{% url 'add_course' %}" class="dashboard-item">Add Course</a>
+    <a href="{% url 'manage_courses' %}" class="dashboard-item">Manage Courses</a>
+    <a href="{% url 'manage_users' %}" class="dashboard-item">Manage Users</a>
+    <a href="{% url 'add_user' %}" class="dashboard-item">Add User</a>
+</div>
 
-<h3>Course Overview</h3>
-<table border="1">
-    <tr>
-        <th>Course Code</th>
-        <th>Course Name</th>
-        <th>Credit Hours</th>
-        <th>Instructor</th>
-        <th>Capacity</th>
-        <th>Actions</th>
-    </tr>
-    {% for course in courses %}
-    <tr>
-        <td>{{ course.code }}</td>
-        <td>{{ course.name }}</td>
-        <td>{{ course.credit_hours }}</td>
-        <td>{{ course.instructor_name }}</td>
-        <td>{{ course.filled_capacity }}/{{ course.total_capacity }}</td>
-        <td>
-            <a href="{% url 'edit_course' course.id %}">Edit</a> |
-            <a href="{% url 'delete_course' course.id %}" onclick="return confirm('Are you sure?');">Delete</a>
-        </td>
-    </tr>
-    {% endfor %}
-</table>
+<style>
+    /* 📌 عنوان داشبورد */
+    .dashboard-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #15558c;
+        margin-bottom: 30px;
+        font-family: "Times New Roman", serif;
+    }
 
-<a href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+    /* 📌 نمایش آیتم‌ها در یک شبکه مرتب */
+    .dashboard-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    /* 📌 استایل هر آیتم (باکس‌های جداگانه) */
+    .dashboard-item {
+        width: 250px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: white;
+        text-decoration: none;
+        background: #15558c;
+        transition: background 0.3s ease-in-out, transform 0.2s;
+        font-family: "Times New Roman", serif;
+    }
+
+    /* 📌 افکت هاور روی باکس‌ها */
+    .dashboard-item:hover {
+        background: #0e3e6e;
+        transform: scale(1.05);
+    }
+</style>
+
 {% endblock %}
