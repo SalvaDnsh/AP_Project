@@ -2,7 +2,7 @@
 
 **A Django application for browsing course offerings, selecting classes, and viewing a weekly schedule.**
 
-[Project at a glance](#project-at-a-glance) · [Run locally](#run-locally) · [Repository guide](#repository-guide)
+[Project at a glance](#project-at-a-glance) · [Screenshots](#screenshots) · [Run locally](#run-locally) · [Repository guide](#repository-guide)
 
 An Advanced Programming group project that combines a SQLite-backed Django application with a server-rendered HTML interface.
 
@@ -15,6 +15,26 @@ An Advanced Programming group project that combines a SQLite-backed Django appli
 | Staff workflows | Manage courses and user accounts through the staff dashboard |
 | Backend | Django models, forms, views, URL routes, and SQLite migrations |
 | Frontend | Django HTML templates and JavaScript for course selection |
+
+## Screenshots
+
+These screenshots were captured in Chromium while running the Django app with fictional course and account data.
+
+### Course catalog
+
+![Course catalog showing five courses and nine selected credits](assets/screenshots/course-catalog.png)
+
+### Weekly schedule
+
+![Weekly schedule showing three selected courses in their time slots](assets/screenshots/weekly-schedule.png)
+
+### Staff dashboard
+
+![Staff dashboard showing course capacity and management actions](assets/screenshots/staff-dashboard.png)
+
+### Sign-in
+
+![Sign-in page with student ID and password fields](assets/screenshots/sign-in.png)
 
 ## Run locally
 
@@ -41,6 +61,7 @@ Open [the local home page](http://127.0.0.1:8000/). Use the superuser to add a d
 | [`courses/`](courses) | Course and user models, migrations, forms, and views |
 | [`courses/templates/courses/`](courses/templates/courses) | Student and staff pages |
 | [`templates/`](templates) | Shared page layout and home page |
+| [`assets/screenshots/`](assets/screenshots) | Browser captures of the running application |
 
 ## Academic context
 
