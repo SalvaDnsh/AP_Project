@@ -1,6 +1,5 @@
 from django.shortcuts import render, redirect
 from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
 from .models import Course, Department, SelectedCourse
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -60,7 +59,9 @@ def course_list(request):
     return render(request, 'courses/course_list.html', {
         'departments': departments,
         'grouped_courses': grouped_courses,
-        'unselected_courses': selected_courses,
+        'courses': courses,
+        'selected_course_ids': set(selected_courses.values_list('id', flat=True)),
+        'unselected_courses': unselected_courses,
         'department_id': str(department_id),
     })
 def filter_courses(request):
@@ -79,11 +80,9 @@ def filter_courses(request):
 from django.shortcuts import get_object_or_404
 import json
 from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.decorators import login_required
 from .models import Course, SelectedCourse
 
-@csrf_exempt
 @login_required
 def toggle_course_selection(request):
     if request.method == 'POST':
@@ -136,6 +135,7 @@ def toggle_course_selection(request):
 
     return JsonResponse({'success': False, 'message': 'Invalid request.'})
 
+@login_required
 def get_selected_credits(request):
     user = request.user  # Get logged-in user
     selected_courses = SelectedCourse.objects.filter(user=user)  # Fetch selected courses

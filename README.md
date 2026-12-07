@@ -1,2 +1,47 @@
-# AP_Project
-This is our AP project for advanced programming
+# Course Selection System
+
+**A Django application for browsing course offerings, selecting classes, and viewing a weekly schedule.**
+
+[Project at a glance](#project-at-a-glance) · [Run locally](#run-locally) · [Repository guide](#repository-guide)
+
+An Advanced Programming group project that combines a SQLite-backed Django application with a server-rendered HTML interface.
+
+## Project at a glance
+
+| Component | Description |
+| --- | --- |
+| Student workflows | Registration, sign-in, course search and filtering, course selection, and a weekly schedule |
+| Selection rules | Course capacity, a 20-credit limit, and checks for courses with the same day and time slot |
+| Staff workflows | Manage courses and user accounts through the staff dashboard |
+| Backend | Django models, forms, views, URL routes, and SQLite migrations |
+| Frontend | Django HTML templates and JavaScript for course selection |
+
+## Run locally
+
+Use Python 3.10 or later. These commands start the course project as a local demo.
+
+```bash
+git clone https://github.com/SalvaDnsh/AP_Project.git
+cd AP_Project
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Open [the local home page](http://127.0.0.1:8000/). Use the superuser to add a department at `/admin/` and a course from the staff dashboard. Register a separate student account to try selecting courses and viewing the weekly schedule. Start with a class time such as `8:00-10:00` to match a schedule slot.
+
+## Repository guide
+
+| Location | Contents |
+| --- | --- |
+| [`course_selection_project/`](course_selection_project) | Django settings, root URL routes, and application entry points |
+| [`courses/`](courses) | Course and user models, migrations, forms, and views |
+| [`courses/templates/courses/`](courses/templates/courses) | Student and staff pages |
+| [`templates/`](templates) | Shared page layout and home page |
+
+## Academic context
+
+The original backend was uploaded to this repository. An earlier frontend snapshot was uploaded to [education](https://github.com/SalvaDnsh/education). The consolidated history preserves both sets of commits. The app URL configuration was recovered from an earlier commit. The shared layout, home page, and missing form templates were rebuilt to connect the recovered code.
